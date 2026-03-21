@@ -11,7 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'checksession' => \App\Http\Middleware\CheckSession::class,
+        ]);
+
+        // Apply login check to all web routes in one place
+        $middleware->appendToGroup('web', \App\Http\Middleware\CheckSession::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
